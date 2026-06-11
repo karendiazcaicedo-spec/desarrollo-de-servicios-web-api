@@ -5,6 +5,7 @@
 
 // Importar librerías
 const express = require('express');   // Framework para crear el servidor
+const bycrypt = require('bcrypt');
 const app = express();                // Inicializar aplicación
 app.use(express.json());              // Permite recibir datos en formato JSON
 
@@ -20,8 +21,17 @@ app.post('/registro', (req, res) => {
         return res.status(400).json({ mensaje: "El usuario ya existe" });
     }
 
+    bycrypt.hash(contraseña, 10, (err, hash) => {
+        if(err) {
+            return res.status(500).json({ mensaje: "Error al encriptar la contraseña" });
+        }else {
+            usuarios.push({ usuario, contraseña: hash})
+            console.log("contraseña " , contraseña , " hash " , hash)
+        }
+    } ) 
+
     // Guardar usuario en la lista
-    usuarios.push({ usuario, contraseña });
+    
     res.json({ mensaje: "Registro exitoso" });
 });
 
@@ -38,6 +48,12 @@ app.post('/login', (req, res) => {
         res.status(401).json({ mensaje: "Error en la autenticación" });
     }
 });
+
+app.get('/', (req, res) => {
+
+    res.json(usuarios)
+
+})
 
 // ------------------ INICIAR SERVIDOR ------------------
 app.listen(3000, () => {
