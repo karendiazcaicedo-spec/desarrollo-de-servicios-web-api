@@ -1,11 +1,11 @@
 
 
-const inventarioServicio = require('./inventory.service')
+const { crearPanelaService, editarPanelaService, listarMovimientosService, listarPanelaService, obtenerAlertasService, obtenerPanelaService, registrarMovimientoService } = require('./inventory.service')
 
 // funcion para traer todas las panelas
 async function getPanela(req, res) {
   try {
-    const resultadoPanela = await inventarioServicio.listarPanela()
+    const resultadoPanela = await listarPanelaService()
 
     res.json({
       total: resultadoPanela.length, productos: resultadoPanela
@@ -20,7 +20,7 @@ async function getPanela(req, res) {
 // funcion para traer una panela especificamente 
 async function obtenerPanela(req, res) {
   try {
-    const panela = await inventarioServicio.obtenerPanela(req.params.id)
+    const panela = await obtenerPanelaService(req.params.id)
     res.json(panela)
   } catch (err) {
     res.status(err.status || 500).json({ mensaje: err.message })
@@ -31,7 +31,7 @@ async function obtenerPanela(req, res) {
 
 async function crearPanela(req, res) {
   try {
-    const panela = await inventarioServicio.crearPanela(req.body);
+    const panela = await crearPanelaService(req.body);
     res.status(200).json({
       mensaje: 'panela creado' ,
       panela
@@ -45,7 +45,7 @@ async function crearPanela(req, res) {
 
 async function editarPanela (req, res) {
   try{
-    const buscarPanela = await inventarioServicio.editarPanela(req.params.id, req.body )
+    const buscarPanela = await editarPanelaService(req.params.id, req.body )
     res.json({ mensaje: "panela edita", buscarPanela})
   } catch(err) {
     res.status(err.status || 500).json({ mensaje: "error al editar panela"})
@@ -55,7 +55,7 @@ async function editarPanela (req, res) {
 
 async function obtenerAlertas(req, res) {
   try {
-    const alertas = await inventarioServicio.obtenerAlertas();
+    const alertas = await obtenerAlertasService();
     const mensaje = alertas.length === 0
       ? 'Todo el inventario está en niveles normales'
       : `${alertas.length} productos con stock bajo`;
@@ -67,7 +67,7 @@ async function obtenerAlertas(req, res) {
 
 async function registrarMovimiento(req, res) {
   try {
-    const resultado = await inventarioServicio.registrarMovimiento({
+    const resultado = await registrarMovimientoService({
       ...req.body,
       usuarioId: req.usuario.id, // viene del jwt no del body
     });
@@ -80,7 +80,7 @@ async function registrarMovimiento(req, res) {
 async function listarMovimientos(req, res) {
   try {
     const { panelaId, page } = req.query;
-    const data = await inventoryService.listarMovimientos({
+    const data = await listarMovimientosService({
       panelaId,
       page: page ? Number(page) : 1,
     });

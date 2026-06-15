@@ -9,7 +9,7 @@ function rolRequerido(...roles) {
 
    }
 
-   if(roles.includes(req.usuario.rol)) {
+   if(!roles.includes(req.usuario.rol)) {
     return res.status(403).json({
       mensaje: "acceso denegado"
     })

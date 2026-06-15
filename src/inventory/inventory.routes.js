@@ -28,7 +28,7 @@ router.get('/inventario/:id', [
 
 router.post(
   '/panela',
-  rolRequerido('admin'),
+  rolRequerido('admin', 'bodeguero'),
   [
     body('nombre')
       .trim()

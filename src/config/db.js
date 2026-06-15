@@ -10,7 +10,7 @@ const pool = new Pool({
   connectionString: process.env.URLDATABASE,
   max: 10,                   // máximo de conexiones simultáneas
   idleTimeoutMillis: 30000,  // cerrar conexión inactiva tras 30s
-  connectionTimeoutMillis: 2000, // error si no conecta en 2s
+  connectionTimeoutMillis: 7000, // error si no conecta en 2s
 });
 
 // Si la comunicacion con la base de datos falla de forma inesperada, loguear y salir

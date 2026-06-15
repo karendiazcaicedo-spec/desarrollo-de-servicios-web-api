@@ -45,14 +45,14 @@ async function registrar({ nombre, email, password, rol }) {
 async function login({email ,password}) {
 
   // consultar el usuario por medio de email
-  const resultadoConsultaUsuario = pool.query(
+  const resultadoConsultaUsuario = await pool.query(
     'SELECT * FROM users WHERE email = $1',
     [email]
   )
 
   // asignar el usuario a una variable 
   const usuario = resultadoConsultaUsuario.rows[0];
-
+  
   // si el usuario no existe se valida con un hash generico
   const hashUsuario = usuario ? usuario.password : "invalidhashfortimingreference";
 

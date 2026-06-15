@@ -14,8 +14,7 @@ function verificarToken (req, res, next) {
  
   try {
     // verifica el token
-    const payload = jwt.verify(token, JWT_SECRET);
-
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
     // si sale todo bien devuelve el usuario y que todo siga con next
 
     req.usuario = payload; // { id, usuario, rol }

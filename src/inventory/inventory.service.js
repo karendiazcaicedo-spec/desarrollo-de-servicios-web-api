@@ -4,7 +4,7 @@ const pool = require('../config/db')
 
 // funcion para listar panelas
 
-async function listarPanela () {
+async function listarPanelaService () {
   const resultadoListarPanela = await pool.query(
     `SELECT id,nombre, tipo, stock_actual, stock_minimo, precio, updated_at,
             CASE WHEN stock_actual <= stock_minimo THEN true ELSE false END AS alerta
@@ -16,7 +16,7 @@ async function listarPanela () {
 }
 
 
-async function obtenerPanela(id) {
+async function obtenerPanelaService(id) {
   const { rows } = await pool.query(
     `SELECT id, nombre, tipo, stock_actual, stock_minimo, precio, updated_at
      FROM panela
@@ -31,7 +31,7 @@ async function obtenerPanela(id) {
   return rows[0];
 }
 
-async function crearPanela({ nombre, tipo, stock_actual, stock_minimo, precio }) {
+async function crearPanelaService({ nombre, tipo, stock_actual, stock_minimo, precio }) {
   const { rows } = await pool.query(
     `INSERT INTO panela (nombre,tipo, stock_actual, stock_minimo, precio)
      VALUES ($1, $2, $3, $4, $5)
@@ -41,7 +41,7 @@ async function crearPanela({ nombre, tipo, stock_actual, stock_minimo, precio })
   return rows[0];
 }
 
-async function editarPanela(id, datos) {
+async function editarPanelaService(id, datos) {
   // Verificar que existe
   await obtenerPanela(id);
 
@@ -72,7 +72,7 @@ async function editarPanela(id, datos) {
 }
 
 
-async function obtenerAlertas() {
+async function obtenerAlertasService() {
   const consultarAlertas = await pool.query(
     `SELECT id,nombre, tipo, stock_actual, stock_minimo,
             ROUND(stock_minimo - stock_actual, 2) AS faltante
@@ -85,7 +85,7 @@ async function obtenerAlertas() {
 
 
 
-async function registrarMovimiento({ panelaId, nombre, tipo, cantidad, observacion, usuarioId }) {
+async function registrarMovimientoService({ panelaId, nombre, tipo, cantidad, observacion, usuarioId }) {
  
   // se hace una conexion para todas las query de esta funcion si falla alguna se puede reversar todas
   const client = await pool.connect();
@@ -168,7 +168,7 @@ async function registrarMovimiento({ panelaId, nombre, tipo, cantidad, observaci
 
 
 
-async function listarMovimientos({ panelaId, page = 1 }) {
+async function listarMovimientosService({ panelaId, page = 1 }) {
   const limit  = 20;
   const offset = (page - 1) * limit;
   const params = [];
@@ -215,13 +215,13 @@ async function listarMovimientos({ panelaId, page = 1 }) {
 }
 
 module.exports = {
-  listarPanela,
-  obtenerPanela,
-  crearPanela,
-  editarPanela,
-  obtenerAlertas,
-  registrarMovimiento,
-  listarMovimientos,
+  listarPanelaService,
+  obtenerPanelaService,
+  crearPanelaService,
+  editarPanelaService,
+  obtenerAlertasService,
+  registrarMovimientoService,
+  listarMovimientosService,
 };
 
 

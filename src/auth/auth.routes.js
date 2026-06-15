@@ -2,7 +2,7 @@
 const {Router} = require('express')
 const { body} = require('express-validator')
 const { validar } = require('../middlewares/validate.js')
-const { registro, login } =  require('./auth.controller')
+const { registroController, loginController } =  require('./auth.controller')
 
 const router = Router();
 
@@ -31,7 +31,7 @@ router.post('/registro',
     validar,
    ]
   ,
-  registro
+  registroController
 );
 
 
@@ -48,7 +48,7 @@ router.post('/login',
     .notEmpty().withMessage('La contraseña es requerida'),
     validar,
   ]
-  , login
+  , loginController
 );
 
 module.exports = router;

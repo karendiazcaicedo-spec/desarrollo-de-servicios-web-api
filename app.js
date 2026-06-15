@@ -62,14 +62,13 @@ app.use(`${baseUrl}/auth` , loginLimite , authRoutes)
 app.use(`${baseUrl}/inventario`, inventarioRoutes)
 
 
-app.get((req, res, next)=> {
+app.get('/',(req, res, next)=> {
     res.json({
      proyecto: 'API inventario de Panela',
      version: '1.0.0',
      endpoints: {
       auth:      `${baseUrl}/auth`,
-      inventory: `${baseUrl}/inventory`,
-      users:     `${baseUrl}/users`,
+      inventory: `${baseUrl}/inventory`
     },
     })
 })
